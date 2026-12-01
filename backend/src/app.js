@@ -1,0 +1,24 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
+import authRoutes from './routes/auth.routes.js';
+import userRoutes from './routes/user.routes.js';
+import problemRoutes from './routes/problem.routes.js';
+import submissionRoutes from './routes/submission.routes.js';
+import leaderboardRoutes from './routes/leaderboard.routes.js';
+import contestRoutes from './routes/contest.routes.js';
+
+const app = express();
+app.use(helmet());
+app.use(cors({ origin: (process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(','), credentials: false }));
+app.use(express.json({ limit: '1mb' }));
+app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: true, legacyHeaders: false }));
+app.get('/api/health', (_req, res) => res.json({ success: true, message: 'CodeVasuki API running', data: {} }));
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/problems', problemRoutes);
+app.use('/api/submissions', submissionRoutes);
+app.use('/api/leaderboard', leaderboardRoutes);
+app.use('/api/contests', contestRoutes);
+export default app;

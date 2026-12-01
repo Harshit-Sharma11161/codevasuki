@@ -1,0 +1,3 @@
+import React, { useEffect, useState } from 'react';
+import {api} from '../services/api';
+export default function Leaderboard(){const [users,setUsers]=useState([]);useEffect(()=>{api.get('/leaderboard/global').then(r=>setUsers(r.data.data.users)).catch(()=>{})},[]);return <section><div className="eyebrow">RANKINGS</div><h1>Global leaderboard</h1><div className="panel table-wrap"><table><thead><tr><th>Rank</th><th>Coder</th><th>University</th><th>Rating</th><th>Wins</th></tr></thead><tbody>{users.map((u,i)=><tr key={u._id}><td>#{i+1}</td><td>{u.username}</td><td>{u.university||'—'}</td><td>{u.rating}</td><td>{u.wins}</td></tr>)}</tbody></table></div></section>}

@@ -1,0 +1,13 @@
+.battle-card{max-width:760px;margin:28px auto;padding:28px;text-align:center}
+.battle-status{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--text-muted,#94a3b8)}
+.status-dot{width:9px;height:9px;border-radius:50%;background:#22c55e;display:inline-block}
+.battle-clock{font-size:clamp(3rem,10vw,5rem);font-weight:800;letter-spacing:-.06em;margin:24px 0}
+.battle-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0}
+.match-summary{border-top:1px solid var(--border,#334155);padding-top:18px;margin-top:18px}
+.contest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:24px}
+.contest-card{padding:22px}.contest-card h3{margin:14px 0 8px}
+.contest-top{display:flex;justify-content:space-between;align-items:center}
+.contest-status{font-size:.75rem;text-transform:uppercase;font-weight:800;border-radius:99px;padding:5px 10px;background:#334155}
+.contest-status.live{background:#14532d;color:#bbf7d0}.contest-status.upcoming{background:#1e3a8a;color:#bfdbfe}.contest-status.ended{background:#3f3f46;color:#e4e4e7}
+.empty-state{padding:30px}.small{font-size:.85rem}
+@media(max-width:640px){.battle-card{padding:18px}.battle-actions .btn{width:100%}}
